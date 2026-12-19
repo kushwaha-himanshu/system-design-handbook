@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.wrangler/
+.env*
+*.log
+.DS_Store
+.test-cpp/
+playwright-report/
+test-results/
