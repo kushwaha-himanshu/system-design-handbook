@@ -12,8 +12,13 @@ for(const l of lessons){
  assert(l.working.length>=3,l.id+' missing steps');
  assert.equal(l.quiz.options.length,3,l.id+' quiz choices');
  assert(l.quiz.options[l.quiz.correct]&&l.quiz.explanation,l.id+' quiz');
+ if(['fundamentals','building-blocks','databases','distributed-systems','low-level-design'].includes(l.module)){
+  assert.equal(l.chapter.quizzes.length,5,l.id+' needs five MCQs');
+  for(const quiz of l.chapter.quizzes)assert(quiz.options[quiz.correct]&&quiz.explanation,l.id+' invalid expanded MCQ');
+ }
  if(l.module==='case-studies')for(const key of ['functional','nonfunctional','capacity','api','schema','scalability','failure'])assert(l[key],l.id+' '+key);
- for(const h of ['Definition','Prerequisites','Real-world analogy','Architecture','Step-by-step working','Advantages','Disadvantages','Trade-offs','Interview question','Common mistakes','Quick quiz'])assert(lessonMarkdown(l).includes('## '+h),l.id+' '+h);
+ const required=['fundamentals','building-blocks','databases','distributed-systems','low-level-design'].includes(l.module)?['Introduction and motivation','Prerequisite concepts','The problem before this technology','Detailed definition','Internal architecture','Step-by-step working','Numerical example','Practical implementation','Failure scenarios and recovery','Interview questions and answers','Interactive MCQs','Chapter summary and revision notes']:['Definition','Prerequisites','Real-world analogy','Architecture','Step-by-step working','Advantages','Disadvantages','Trade-offs','Interview question','Common mistakes','Quick quiz'];
+ for(const h of required)assert(lessonMarkdown(l).includes('## '+h),l.id+' '+h);
 }
 const out=resolve('out');
 function fileFor(path){const p=resolve(out,'.'+path);return existsSync(p)&&statSync(p).isDirectory()?join(p,'index.html'):p}
